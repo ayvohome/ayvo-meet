@@ -1,0 +1,28 @@
+{
+  "name": "meet.ayvo-home.eu",
+  "files": {
+    "/": "meet.html",
+    "/anmeldung": "meet.html",
+    "/meet-worklet.js": "meet-worklet.js",
+    "/favicon.png": "assets/ayvo.png",
+    "/app.css": "app.css",
+    "/landing.css": "landing.css",
+    "/glass.css": "glass.css",
+    "/meet.css": "meet.css",
+    "/meet.js": "meet.js",
+    "/logo.png": "assets/mark.png",
+    "/figtree.woff2": "assets/figtree.woff2",
+    "/ayvo-standard.woff2": "assets/ayvo-standard.woff2"
+  },
+  "patterns": [
+    [
+      "^/r/[a-z0-9]{12}$",
+      "/"
+    ]
+  ],
+  "csp": "default-src 'self'; connect-src 'self' wss://{host} ws://{host}; media-src 'self' blob: mediastream:; img-src 'self' data: blob: https://cdn.discordapp.com https://media.discordapp.net; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+  "headers": {
+    "X-Robots-Tag": "noindex",
+    "Permissions-Policy": "camera=(self), microphone=(self), display-capture=(self)"
+  }
+}

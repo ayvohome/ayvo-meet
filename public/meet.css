@@ -1,0 +1,71 @@
+/* Ayvo Meet: Startseite wie die öffentlichen Seiten, der Raum als dunkle Bühne mit Kacheln und schwebender Leiste. */
+.mt-sub { margin-left: 4px; color: var(--muted); font-size: 15px; font-weight: 600; }
+.mt-chip { display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 14px; border-radius: 999px; background: var(--raise); color: var(--text-2); font-size: 13px; font-weight: 600; }
+.mt-wrap { width: min(720px, 100% - 48px); margin: 0 auto; padding: clamp(40px, 8vw, 96px) 0 40px; }
+.mt-wrap h1 { font-size: clamp(34px, 6.5vw, 58px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
+.mt-lead { margin: 20px 0 30px; color: var(--text-2); font-size: clamp(16px, 2vw, 18px); line-height: 1.6; max-width: 56ch; }
+.mt-card { padding: 26px; margin-bottom: 16px; display: grid; gap: 14px; justify-items: start; }
+.mt-card h2 { margin: 0; font-size: 20px; }
+.mt-card .muted { margin: 0; }
+.mt-row { display: flex; gap: 10px; width: 100%; }
+.mt-row input { flex: 1; min-width: 0; height: 54px; padding: 0 18px; border-radius: 18px; background: var(--raise); border: 0; color: var(--text); font: 400 16px var(--font); }
+.mt-row input:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.mt-form { display: grid; gap: 14px; width: 100%; justify-items: start; }
+.mt-form .sp-f { width: 100%; }
+.mt-form .sp-f input { width: 100%; }
+
+/* Vor dem Beitritt */
+.mt-pre { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.mt-preview { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; background: var(--surface); }
+.mt-preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.mt-preview p { position: relative; margin: 0; }
+.mt-pre-side { display: grid; gap: 16px; }
+.mt-toggles { display: flex; gap: 10px; }
+
+/* Knöpfe mit Symbol */
+.mt-btn { display: inline-grid; place-items: center; min-width: 52px; height: 52px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--raise-2); color: var(--text); cursor: pointer; font: 700 14px var(--font); transition: transform 0.1s; }
+.mt-btn svg { width: 22px; height: 22px; }
+.mt-btn:hover { background: #3a3e49; }
+.mt-btn:active { transform: scale(0.96); }
+/* Mikrofon oder Kamera aus: gelb. Teilen und Chat: aus ist der Normalfall, an ist weiß */
+.mt-btn[aria-pressed="false"] { background: var(--yellow); color: var(--ink); }
+#b-screen[aria-pressed="true"], #b-chat[aria-pressed="true"] { background: #fff; color: var(--ink); }
+#b-screen[aria-pressed="false"], #b-chat[aria-pressed="false"] { background: var(--raise-2); color: var(--text); }
+.mt-btn.mt-leave { background: var(--orange); color: var(--ink); }
+.mt-end { color: var(--orange); }
+.mt-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+/* Raum */
+main.mt-room { width: 100%; }
+.mt-room { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: calc(100svh - var(--bar, 64px)); padding: 6px 16px calc(14px + env(safe-area-inset-bottom)); gap: 10px; }
+.mt-bar { display: flex; align-items: center; gap: 12px; padding: 0 4px; }
+.mt-bar strong { font-size: 16px; font-weight: 600; }
+.mt-stage { display: flex; gap: 12px; min-height: 0; }
+.mt-grid { flex: 1; min-width: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-content: center; padding: 4px; overflow: auto; }
+.mt-tile { position: relative; margin: 0; border-radius: 26px; overflow: hidden; background: var(--surface); aspect-ratio: 16 / 10; }
+.mt-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--surface); }
+.mt-tile.me video { transform: scaleX(-1); }
+.mt-tile.screen video { object-fit: contain; transform: none; }
+.mt-tile .mt-av { position: absolute; inset: 0; display: grid; place-items: center; font: 700 clamp(36px, 8vw, 64px) var(--font); color: var(--text-2); background: var(--surface); }
+.mt-tile.has-video .mt-av { display: none; }
+.mt-tile figcaption { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; max-width: calc(100% - 20px); padding: 5px 11px; border-radius: 999px; background: var(--raise-2); font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mt-chat { width: min(340px, 34vw); display: grid; grid-template-rows: 1fr auto; gap: 10px; padding: 14px; min-height: 0; }
+.mt-log { overflow: auto; display: grid; gap: 8px; align-content: start; }
+.mt-msg { font-size: 14px; line-height: 1.45; word-break: break-word; }
+.mt-msg b { font-weight: 600; margin-right: 6px; }
+.mt-msg small { color: var(--dim); margin-left: 6px; }
+.mt-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; padding: 8px; }
+@media (max-width: 760px) {
+  .mt-pre { grid-template-columns: 1fr; }
+  .mt-row { flex-direction: column; } .mt-row input { flex: none; width: 100%; } .mt-row .btn { width: 100%; }
+  .mt-stage { flex-direction: column; }
+  .mt-chat { width: 100%; max-height: 38vh; }
+  .mt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mt-tile { aspect-ratio: 3 / 4; }
+}
+@media (prefers-reduced-motion: reduce) { .mt-btn { transition: none; } }
+
+/* Profilbilder und Discord-Kacheln */
+.mt-av img { width: clamp(72px, 14vw, 120px); height: clamp(72px, 14vw, 120px); border-radius: 50%; object-fit: cover; }
+.mt-tile.dc::after { content: ""; position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--violet); }
+.mt-tile.talk { box-shadow: 0 0 0 3px var(--green); }
